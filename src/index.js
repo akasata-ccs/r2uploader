@@ -95,8 +95,7 @@ export default {
 					});
 				}
 				if (expiredKeys.length) await env.MY_BUCKET.delete(expiredKeys);
-				// images.sort((a, b) => a._uploadedAt - b._uploadedAt || a._key.localeCompare(b._key));
-				images.sort((a, b) => a.orig_name - b.orig_name || a._key.localeCompare(b._key));
+				images.sort((a, b) => a._uploadedAt - b._uploadedAt || a._key.localeCompare(b._key));
 				return Response.json({
 					group_title: group?.groupTitle ?? 'archive',
 					group_name: groupName,
